@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raaga — Music Player</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── INTRO SPLASH ── -->
+<div class="intro-splash" id="intro-splash">
+
+  <!-- Animated background orbs -->
+  <div class="splash-orb splash-orb-1"></div>
+  <div class="splash-orb splash-orb-2"></div>
+  <div class="splash-orb splash-orb-3"></div>
+
+  <!-- Grid noise overlay -->
+  <div class="splash-grid"></div>
+
+  <!-- Center content -->
+  <div class="splash-center" id="splash-center">
+
+    <!-- Music note icon that morphs in -->
+    <div class="splash-icon" id="splash-icon">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="splash-ring splash-ring-1" cx="40" cy="40" r="36" stroke="url(#rg1)" stroke-width="1.5" stroke-dasharray="226" stroke-dashoffset="226"/>
+        <circle class="splash-ring splash-ring-2" cx="40" cy="40" r="28" stroke="url(#rg2)" stroke-width="1" stroke-dasharray="176" stroke-dashoffset="176" opacity="0.5"/>
+        <text x="40" y="47" text-anchor="middle" font-size="28" fill="white" class="splash-note">♪</text>
+        <defs>
+          <linearGradient id="rg1" x1="4" y1="4" x2="76" y2="76" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f72585"/><stop offset="1" stop-color="#4cc9f0"/>
+          </linearGradient>
+          <linearGradient id="rg2" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7209b7"/><stop offset="1" stop-color="#f72585"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Title with letter-by-letter reveal -->
+    <div class="splash-title-wrap">
+      <div class="splash-title" id="splash-title">
+        <span class="sl" style="--i:0">R</span><span class="sl" style="--i:1">a</span><span class="sl" style="--i:2">a</span><span class="sl" style="--i:3">g</span><span class="sl" style="--i:4">a</span>
+      </div>
+      <div class="splash-sub" id="splash-sub">Music Player</div>
+    </div>
+
+    <!-- Loading bar -->
+    <div class="splash-loader" id="splash-loader">
+      <div class="splash-loader-fill" id="splash-loader-fill"></div>
+    </div>
+
+    <!-- Tagline -->
+    <div class="splash-tagline" id="splash-tagline">Your rhythm, your world</div>
+
+  </div>
+
+  <!-- Equalizer bars at bottom -->
+  <div class="splash-eq" id="splash-eq">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+</div>
+
+<div class="app" id="app-root" style="opacity:0;pointer-events:none;">
+
+  <!-- ── Top Bar ── -->
+  <div class="top-bar">
+    <span class="logo">♪ Raaga</span>
+
+    <div class="lang-tabs">
+      <button class="lang-tab active" data-lang="all">All</button>
+      <button class="lang-tab" data-lang="te">Telugu</button>
+      <button class="lang-tab" data-lang="en">English</button>
+      <button class="lang-tab" data-lang="hi">Hindi</button>
+    </div>
+
+    <div class="top-icons">🔔 &nbsp; 👤</div>
+  </div>
+
+  <!-- ── Main Layout ── -->
+  <div class="main" id="main-layout">
+
+    <!-- Left Sidebar – Playlist + Search -->
+    <aside class="sidebar">
+
+      <!-- Search Box -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search songs, artists..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="search-clear" id="search-clear" title="Clear">✕</button>
+        </div>
+      </div>
+
+      <!-- Playlist Header -->
+      <div class="playlist-header">
+        <span id="pl-label">Playlist</span> · <span id="pl-count">0</span> songs
+      </div>
+
+      <!-- No results message -->
+      <div class="no-results" id="no-results" style="display:none;">
+        <div class="no-results-icon">🔍</div>
+        <div class="no-results-text">No songs found</div>
+        <div class="no-results-sub">Try a different search</div>
+      </div>
+
+      <!-- Track list -->
+      <div id="playlist"></div>
+
+    </aside>
+
+    <!-- Center – Now Playing -->
+    <section class="now-playing">
+
+      <div class="artwork-area">
+        <div class="artwork-bg" id="artwork-bg"></div>
+
+        <div class="artwork-wrap">
+          <div class="artwork" id="artwork"></div>
+        </div>
+
+        <!-- Animated Visualizer Bars -->
+        <div class="visualizer" id="viz">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+
+        <!-- Song Info -->
+        <div class="song-meta">
+          <div class="song-title"  id="song-title">—</div>
+          <div class="song-artist" id="song-artist">—</div>
+          <div class="song-tags"   id="song-tags"></div>
+        </div>
+      </div>
+
+      <!-- Player Controls -->
+      <div class="controls-area">
+
+        <div class="progress-wrap">
+          <div class="progress-times">
+            <span id="cur-time">0:00</span>
+            <span id="tot-time">0:00</span>
+          </div>
+          <div class="progress-bar" id="progress-bar">
+            <div class="progress-fill" id="progress-fill">
+              <div class="progress-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+
+          <button class="ctrl-btn" id="shuffle-btn" title="Shuffle">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"/>
+              <line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/>
+              <line x1="15" y1="15" x2="21" y2="21"/>
+            </svg>
+          </button>
+
+          <button class="ctrl-btn" id="prev-btn" title="Previous">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="19 20 9 12 19 4 19 20"/>
+              <line x1="5" y1="19" x2="5" y2="5"/>
+            </svg>
+          </button>
+
+          <button class="play-btn" id="play-btn">▶</button>
+
+          <button class="ctrl-btn" id="next-btn" title="Next">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <line x1="19" y1="5" x2="19" y2="19"/>
+            </svg>
+          </button>
+
+          <button class="ctrl-btn" id="repeat-btn" title="Repeat">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 014-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 01-4 4H3"/>
+            </svg>
+          </button>
+
+        </div>
+
+        <div class="vol-row">
+          <span class="vol-icon">🔈</span>
+          <input type="range" class="vol-slider" id="vol" min="0" max="100" value="70" />
+          <span class="vol-icon">🔊</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Right Panel – Up Next -->
+    <aside class="right-panel">
+      <div class="panel-title">Up Next</div>
+      <div id="up-next"></div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- HTML5 Audio Engine -->
+<audio id="audio-player"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
